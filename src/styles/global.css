@@ -153,3 +153,22 @@
     background: #f9fafb;
   }
 }
+
+@layer base {
+  /* Narrow screens: shrink tables so wide comparison tables fit without
+     pushing the whole page sideways. */
+  @media (max-width: 640px) {
+    .prose table {
+      font-size: 0.8rem;
+    }
+
+    .prose thead th {
+      white-space: normal;
+    }
+
+    .prose th,
+    .prose td {
+      padding: 0.4rem 0.5rem;
+    }
+  }
+}
