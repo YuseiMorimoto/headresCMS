@@ -60,9 +60,17 @@
 
 ---
 
+## 自動化運用（コードは実装済み・接続は外部依存）
+
+操作の詳細は [`docs/15-ops-initial-setup.md`](15-ops-initial-setup.md)。コピー用全文は [`docs/15-ops-initial-setup.copy.txt`](15-ops-initial-setup.copy.txt)。日常運用は [`docs/13-ops-runbook.md`](13-ops-runbook.md)。
+
+- [ ] Cloudflare で D1 `toinoba-ops` / R2 `toinoba-ops` を作成し `OPS_D1_ID` を Variables へ
+- [ ] `OPS_TRIGGER_SECRET` / `PREVIEW_TOKEN` を wrangler secret へ
+- [ ] `data/ops-settings.json` の `fixedCosts` に実固定費を入れる（空だと費用予約を伴うジョブは始まらない）
+- [ ] 採用案件と impact.com 資格が揃ったら `docs/12-connection-matrix.md` の実接続欄を更新
+
 ## 任意（運用開始後で可）
 
-- [ ] AI 下書き生成を使う → GitHub Secrets: `ANTHROPIC_API_KEY`
 - [ ] GSC 週次レポートを使う → GitHub Secrets: `GSC_SERVICE_ACCOUNT_JSON` + Search Console 権限付与
 - [ ] 記事型 UI の見直し（ComparisonTable 等）→ Phase 0 のクラスタ・記事型確定後
 - [ ] 記事テンプレート見出しの具体化 → `docs/05-content-templates.md`（下書き生成精度を上げたい場合）
