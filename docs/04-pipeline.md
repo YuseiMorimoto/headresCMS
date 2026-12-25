@@ -2,8 +2,8 @@
 
 ## 原則
 
-**公開操作は必ず人間が行う。** どのワークフローも下書き作成またはレポート生成までで停止する。
-自動 merge・自動 publish は実装しない。
+**記事の追加・更新は、W7 の自動チェックを全て通過したら自動でマージ・公開する。**
+サイト設定の変更、案件の追加、記事の削除・統合、`PUBLIC_INDEXABLE` の切替は対象外で、運営者が手動で反映する。
 
 ## ワークフロー一覧
 
@@ -15,6 +15,8 @@
 | W4 | `linkcheck.yml` | 毎週土曜 03:00 JST | リンク切れレポート（Issue） |
 | W5 | `cannibalization.yml` | 毎月1日 | キーワード重複レポート（Issue） |
 | W6 | `export.yml` | 毎週日曜 04:00 JST / 手動 | 全記事のMarkdownエクスポート（コミット） |
+| W7 | `publish-articles.yml` | PR | 記事PRの自動検査・マージ・公開。失敗時は Issue |
+| W8 | `rollback-article.yml` | 手動 | 自動公開した記事の取り消し |
 
 ## W1: deploy.yml
 
@@ -117,7 +119,9 @@ offers:
   - slug: offer-a
     label: 公式サイトを見る
 firsthand: |
-  一次情報の本文
+  確認元: 公式料金ページ・公式ヘルプ
+  確認日: 2026-09-15
+  試算条件: 月商10万円、平均単価3,000円、クレジットカード決済のみ
 noindex: false
 ---
 
@@ -134,10 +138,33 @@ noindex: false
 
 このワークフローが緑である限り、CMS が停止しても `CONTENT_SOURCE=local` に切り替えるだけでサイトを維持できる。
 
+## W7: publish-articles.yml
+
+対象は `content/posts/` の追加・更新（と対応する `data/approvals/`）**だけ**を含む、同一リポジトリの PR。それ以外の変更が1つでも混ざれば公開せず Issue で知らせる。フォークからの PR は対象にしない。
+
+| 条件 | 検査 |
+|---|---|
+| astro check / build | そのまま実行 |
+| PR表記、案件リンクの `rel="sponsored nofollow noopener"`、アフィリエイト直リンクなし | `verify-content.ts` |
+| `firsthand` に確認元（公式）・確認日・試算条件 | `publish-gate.ts` |
+| 案件が `data/links.json` に存在 | `publish-gate.ts` |
+| リンク切れなし | lychee（ページ内リンク）、`publish-gate.ts`（案件URL・出典URL）。401/403/429 は bot 対策とみなし切れに数えない |
+| キーワード重複なし | `publish-gate.ts`。語順・全半角・空白の違いは同じとみなす。部分一致は止めず W5 で報告する |
+
+- 検査中に main が進んだら、最新の main で検査し直す
+- 本番の `CONTENT_SOURCE` が `local` でない間は、マージしても公開されないため止めて Issue で知らせる
+- 公開履歴は squash コミットと `published/{日時}-pr{番号}` タグに残る
+- 止め方: PR を Draft にする、`held` / `needs-fix` / `rejected` ラベルを付ける、Variables の `AUTO_PUBLISH` を `false` にする（全体停止）
+- デプロイに失敗した場合は `deploy.yml` が Issue を作る。サイトは直前の状態のまま
+
+## W8: rollback-article.yml
+
+Actions の画面から実行する。PR 番号を空欄にすると直近の自動公開を戻す。記事の更新は前の版に戻り、新規記事は削除されてクラスタページへの301が `data/redirects.json` に入る。同じURLで出し直すときは、先にその301を消す PR をマージする。
+
 ## 通知
 
 Issue 作成時に GitHub の通知で足りる。Slack 連携は必要になってから追加する。
-ビルド失敗は GitHub の標準通知で検知する。外部通知は今回実装しない。
+デプロイ失敗は `deploy.yml` が Issue を作る。それ以外の失敗は GitHub の標準通知で検知する。外部通知は今回実装しない。
 
 ## 受け入れ条件
 
@@ -147,4 +174,6 @@ Issue 作成時に GitHub の通知で足りる。Slack 連携は必要になっ
 - [ ] W4 が KV の遷移先URLも検査対象に含む
 - [ ] W6 が全記事を Markdown として書き出す
 - [ ] W6 の出力で `CONTENT_SOURCE=local npm run build` が成功する
-- [ ] いずれのワークフローも記事を自動公開しない
+- [ ] W7 が、記事の追加・更新だけの PR を全チェック通過後に公開する
+- [ ] W7 が、チェック失敗時と対象外の変更を含む PR では公開せず Issue を作る
+- [ ] W8 で直近の公開を取り消せる

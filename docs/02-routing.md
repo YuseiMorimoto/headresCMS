@@ -118,7 +118,7 @@ Sitemap: https://{PUBLIC_SITE_URL}/sitemap-index.xml
 4. 公開日・更新日
 5. 目次（H2/H3 から自動生成）
 6. 本文
-7. `firsthand` セクション（見出し付きで独立表示）
+7. `firsthand` セクション（公式情報の検証記録。見出し付きで独立表示）
 8. 関連記事（同一クラスタ優先で4件）
 9. 前後の記事リンク
 

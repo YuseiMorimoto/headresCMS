@@ -19,6 +19,9 @@ jobs:
       - name: Lint content
         run: npm run lint-content
 
+      - name: Publish gate unit tests
+        run: npm run test:gate
+
       - name: Astro check
         run: npx astro check
         env:

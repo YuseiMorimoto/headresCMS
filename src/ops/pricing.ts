@@ -54,7 +54,7 @@ export function buildFirsthand(quotes: PricingQuote[]): string {
     throw new Error("firsthand requires at least one official quote");
   }
   const lines = [
-    "公式資料からプログラムが計算した料金比較です。使用経験や口コミではありません。",
+    "公式資料からプログラムが計算した検証記録です。使用経験や口コミではありません。",
     ...quotes.map((q) => {
       const tax = q.taxIncluded ? "税込" : "税抜";
       const yen =
@@ -65,7 +65,7 @@ export function buildFirsthand(quotes: PricingQuote[]): string {
         q.fx && q.jpyReferenceMinor !== undefined
           ? ` 換算日 ${q.fx.asOf} レート ${q.fx.usdJpy}（出典: ${q.fx.source}）参考 ${q.jpyReferenceMinor.toLocaleString("ja-JP")}円。`
           : "";
-      return `${q.seats}席・${tax}: ${yen}。確認日 ${q.asOf.slice(0, 10)}。出典 ${q.sourceUrl}。${fx}`;
+      return `試算条件: ${q.seats}席・${tax}。${yen}。確認日 ${q.asOf.slice(0, 10)}。出典 ${q.sourceUrl}。${fx}`;
     }),
   ];
   const text = lines.join("\n");

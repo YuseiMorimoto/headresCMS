@@ -12,6 +12,10 @@ env:
   # 未設定なら noindex + クロール禁止でデプロイされる（docs/07 公開スイッチ）
   PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -94,3 +98,14 @@ jobs:
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      # 記事は無人で公開されるため、失敗に気づける経路を Actions の画面以外にも用意する
+      - name: Create issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --title "[deploy] 本番デプロイに失敗しました（${GITHUB_SHA::7}）" \
+            --body "サイトは直前の公開状態のままです。[実行ログ]($RUN_URL) を確認してください。"
