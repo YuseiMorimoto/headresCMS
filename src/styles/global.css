@@ -5,23 +5,151 @@
     scroll-behavior: smooth;
   }
 
+  /* Article body typography (Markdown output). Every element Markdown can
+     produce is styled here so new articles never render unstyled. */
+  .prose {
+    color: #1f2937;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+  }
+
   .prose h2 {
-    @apply mt-10 mb-4 text-2xl font-bold;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid #e5e7eb;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+    scroll-margin-top: 1rem;
   }
 
   .prose h3 {
-    @apply mt-6 mb-3 text-xl font-semibold;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.45;
+    scroll-margin-top: 1rem;
+  }
+
+  .prose h4 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
   }
 
   .prose p {
-    @apply mb-4 leading-relaxed;
+    margin-bottom: 1rem;
   }
 
   .prose ul {
-    @apply mb-4 list-disc pl-6;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+
+  .prose ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+
+  .prose li {
+    margin-bottom: 0.35rem;
+  }
+
+  .prose li > ul,
+  .prose li > ol {
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
   }
 
   .prose a {
-    @apply text-blue-600 underline;
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .prose a:hover {
+    color: #1e40af;
+  }
+
+  .prose strong {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .prose blockquote {
+    margin: 1rem 0;
+    padding: 0.5rem 1rem;
+    border-left: 4px solid #d1d5db;
+    background: #f9fafb;
+    color: #4b5563;
+  }
+
+  .prose code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: #f3f4f6;
+    font-size: 0.9em;
+  }
+
+  .prose pre {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #111827;
+    color: #f9fafb;
+    overflow-x: auto;
+  }
+
+  .prose pre code {
+    padding: 0;
+    background: transparent;
+  }
+
+  .prose hr {
+    margin: 2rem 0;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  /* Tables: bordered, padded, zebra rows, horizontally scrollable on
+     narrow screens via display block on the table itself. */
+  .prose table {
+    display: block;
+    width: 100%;
+    margin: 1rem 0 1.5rem;
+    border-collapse: collapse;
+    overflow-x: auto;
+    font-size: 0.925rem;
+    line-height: 1.6;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose thead th {
+    background: #f3f4f6;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #d1d5db;
+    vertical-align: top;
+  }
+
+  .prose tbody tr:nth-child(even) {
+    background: #f9fafb;
   }
 }
