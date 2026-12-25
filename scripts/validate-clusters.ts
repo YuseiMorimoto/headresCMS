@@ -39,6 +39,12 @@ function main() {
     });
   }
 
+  // 記事 0 件ではクラスタページ自体を生成しないため（c/[cluster]/index.astro）、ピラー不在でも壊れない
+  if (posts.length === 0) {
+    console.log("クラスタ検証: 記事が0件のためスキップ");
+    return;
+  }
+
   const clusterIds = new Set(CLUSTERS.map((c) => c.id));
 
   for (const post of posts) {

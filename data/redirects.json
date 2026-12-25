@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "from": "/c/example-a/example-a-pillar/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-a/gadget-guide/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-a/service-a-review/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-b/example-b-pillar/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-b/health-app-review/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-b/wellness-guide/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-c/budgeting-guide/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-c/example-c-pillar/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  },
+  {
+    "from": "/c/example-c/finance-app-review/",
+    "to": "/",
+    "code": 301,
+    "reason": "ダミー記事の削除",
+    "date": "2026-12-26"
+  }
+]

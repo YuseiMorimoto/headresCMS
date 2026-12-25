@@ -93,6 +93,8 @@ Search Console API から直近28日のデータを取得し、以下を抽出�
 
 ## W6: export.yml
 
+`CONTENT_SOURCE=microcms` のときだけ動く。Git を正本にしている間は、公開チェックを通らない書き戻しになるため止める。
+
 CMS へのロックインを解除するための保険。**Phase 1 で実装する**（後回しにしない）。
 
 `scripts/export-content.ts` が CMS の全記事を取得し、`content/posts/{cluster}/{slug}.md` として書き出す。
