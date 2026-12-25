@@ -48,7 +48,7 @@
 - [ ] **C-2** クラスタ 12〜15 件を `src/config/clusters.ts` に定義（`example-*` を差し替え）
 - [ ] **C-3** 提携 ASP と案件を `data/links.json` に投入（ダミー URL を実案件に差し替え）
 - [ ] **C-4** `src/config/site.ts` の Google フォーム URL を本番値に更新
-- [ ] **C-5** 記事を microCMS に投入（**公開ボタンは人間が押す**）
+- [x] **C-5** 記事を Git の PR で投入する（チェック通過で自動公開。[`docs/16`](16-article-submission.md)）
 
 ### D. 公開前確認 → 公開
 
@@ -56,7 +56,7 @@
 - [ ] **D-2** `npm run prelaunch -- --strict` が合格
 - [ ] **D-3** 本番で `/go/{slug}` が 302 で正しい遷移先へリダイレクト
 - [ ] **D-4** Search Console にプロパティ追加 + サイトマップ送信
-- [ ] **D-5** **最後に** GitHub Variables: `PUBLIC_INDEXABLE=true`
+- [x] **D-5** GitHub Variables: `PUBLIC_INDEXABLE=true`（2026-12-26）
 
 ---
 
