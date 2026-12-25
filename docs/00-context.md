@@ -80,7 +80,6 @@
 | `PUBLIC_IMAGE_BASE` | R2 の公開ドメイン | ビルド時 |
 | `CLOUDFLARE_API_TOKEN` | デプロイ | CI |
 | `GSC_SERVICE_ACCOUNT_JSON` | Search Console API | CI |
-| `ANTHROPIC_API_KEY` | 下書き生成 | CI |
 
 **秘匿値をコードに直接書かない。** ローカルは `.dev.vars`、CI は GitHub Secrets、Worker 実行時は `wrangler secret`。
 

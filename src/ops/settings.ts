@@ -29,28 +29,12 @@ export const opsSettingsSchema = z.object({
     sync: z.object({ hour: z.number().int().min(0).max(23), weekdays: z.array(weekday).min(1) }),
     plan: z.object({ hour: z.number().int().min(0).max(23), weekdays: z.array(weekday).min(1) }),
     analyze: z.object({ hour: z.number().int().min(0).max(23), weekdays: z.array(weekday).min(1) }),
-    generate: z.object({ hour: z.number().int().min(0).max(23), weekdays: z.array(weekday).min(1) }),
   }),
   allowedFetchHosts: z.array(z.string().min(1)),
   fixedCosts: z.array(
     z.object({
       name: z.string(),
       yenPerMonth: z.number().int().min(0),
-    }),
-  ),
-  priceBook: z.array(
-    z.object({
-      provider: z.string(),
-      model: z.string(),
-      inputYenPerMTok: z.number().nonnegative(),
-      outputYenPerMTok: z.number().nonnegative(),
-      safetyFactor: z.number().positive(),
-      confirmedAt: z.string(),
-      fx: z.object({
-        usdJpy: z.number().positive(),
-        asOf: z.string(),
-        source: z.string(),
-      }),
     }),
   ),
 });
@@ -109,10 +93,10 @@ export function dueJobKinds(
   settings: OpsSettings,
   now: Date,
   alreadyRan: ReadonlySet<string>,
-): Array<"sync" | "plan" | "analyze" | "generate"> {
+): Array<"sync" | "plan" | "analyze"> {
   if (!settings.automationEnabled) return [];
   const { weekday, hour, date } = jstParts(now);
-  const kinds = ["sync", "plan", "analyze", "generate"] as const;
+  const kinds = ["sync", "plan", "analyze"] as const;
   return kinds.filter((kind) => {
     const rule = settings.schedules[kind];
     if (!rule.weekdays.includes(weekday) || rule.hour !== hour) return false;

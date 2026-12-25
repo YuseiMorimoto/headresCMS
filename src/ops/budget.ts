@@ -18,24 +18,6 @@ export function usageMinor(ledger: CostLedger): number {
   return ledger.fixedMinor + ledger.spentMinor + ledger.reservedMinor + ledger.bufferMinor;
 }
 
-export function estimateAiYen(input: {
-  settings: OpsSettings;
-  model: string;
-  maxInputTokens: number;
-  maxOutputTokens: number;
-  maxRetries: number;
-  searchCalls?: number;
-  searchYenEach?: number;
-}): number {
-  const book = input.settings.priceBook.find((row) => row.model === input.model);
-  if (!book) throw new Error(`price book missing for ${input.model}`);
-  const attempts = 1 + input.maxRetries;
-  const inputCost = (input.maxInputTokens / 1_000_000) * book.inputYenPerMTok;
-  const outputCost = (input.maxOutputTokens / 1_000_000) * book.outputYenPerMTok;
-  const search = (input.searchCalls ?? 0) * (input.searchYenEach ?? 0);
-  return Math.ceil((inputCost + outputCost + search) * book.safetyFactor * attempts);
-}
-
 export type ReserveResult =
   | { ok: true; ledger: CostLedger }
   | { ok: false; reason: "over_cap" | "article_cap" | "stop_threshold" | "missing_fixed" };

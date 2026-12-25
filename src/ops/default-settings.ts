@@ -19,7 +19,6 @@ export const DEFAULT_OPS_SETTINGS: OpsSettings = {
     sync: { hour: 6, weekdays: [0, 1, 2, 3, 4, 5, 6] },
     plan: { hour: 7, weekdays: [1] },
     analyze: { hour: 7, weekdays: [1] },
-    generate: { hour: 8, weekdays: [2, 5] },
   },
   allowedFetchHosts: [
     "example.com",
@@ -29,15 +28,4 @@ export const DEFAULT_OPS_SETTINGS: OpsSettings = {
     "integrations.impact.com",
   ],
   fixedCosts: [],
-  priceBook: [
-    {
-      provider: "anthropic",
-      model: "claude-sonnet-4-20250514",
-      inputYenPerMTok: 450,
-      outputYenPerMTok: 2250,
-      safetyFactor: 1.2,
-      confirmedAt: "2026-09-12T00:00:00+09:00",
-      fx: { usdJpy: 150, asOf: "2026-09-12", source: "manual-seed" },
-    },
-  ],
 };

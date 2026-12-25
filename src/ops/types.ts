@@ -46,7 +46,7 @@ export type ArticleType = "comparison" | "review" | "guide";
 
 export type ConversionStatus = "pending" | "approved" | "rejected" | "reversed" | "paid";
 
-export type JobKind = "sync" | "plan" | "analyze" | "generate" | "review" | "publish" | "improve" | "detect";
+export type JobKind = "sync" | "plan" | "analyze" | "review" | "publish" | "improve" | "detect";
 
 export type JobState = "queued" | "running" | "succeeded" | "failed" | "cancelled";
 

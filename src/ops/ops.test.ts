@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { grantApproval, invalidateIfChanged } from "./approval.ts";
 import { shouldPauseGeneration } from "./article-machine.ts";
 import { authorizeSecret, extractBearer } from "./auth.ts";
-import { estimateAiYen, reserveBudget } from "./budget.ts";
+import { reserveBudget } from "./budget.ts";
 import { createGitPublisher, isOpsSafePath } from "./connectors/publisher.ts";
 import { impactConnector, mockConnector, partnerstackStub, valuecommerceStub } from "./connectors/asp.ts";
 import { assertSafeFetchUrl, fetchOfficialSource } from "./fetcher.ts";
@@ -412,25 +412,7 @@ describe("T12 budget", () => {
     assert.equal(third.ok, false);
   });
 
-  it("includes retry cost in the reservation estimate", () => {
-    const yen = estimateAiYen({
-      settings,
-      model: "claude-sonnet-4-20250514",
-      maxInputTokens: 2000,
-      maxOutputTokens: 4000,
-      maxRetries: 2,
-    });
-    const once = estimateAiYen({
-      settings,
-      model: "claude-sonnet-4-20250514",
-      maxInputTokens: 2000,
-      maxOutputTokens: 4000,
-      maxRetries: 0,
-    });
-    assert.ok(yen > once);
-  });
-
-  it("refuses paid generation when fixed costs are unknown", () => {
+  it("refuses paid jobs when fixed costs are unknown", () => {
     const store = createMemoryStore();
     const unknown = { ...settings, fixedCosts: [] };
     assert.equal(reserveBudget(store, unknown, 100).ok, false);
@@ -444,7 +426,7 @@ describe("T13 jobs and auth", () => {
       canRetry(
         {
           id: "j",
-          kind: "generate",
+          kind: "review",
           state: "failed",
           idempotencyKey: "j",
           inputVersion: "v1",
@@ -463,16 +445,16 @@ describe("T13 jobs and auth", () => {
     const first = await runJob({
       store,
       settings,
-      kind: "generate",
-      idempotencyKey: "gen-1",
+      kind: "review",
+      idempotencyKey: "job-1",
       reserveYen: 40,
       step: async () => ({ spentYen: 20, value: "ok" }),
     });
     const replay = await runJob({
       store,
       settings,
-      kind: "generate",
-      idempotencyKey: "gen-1",
+      kind: "review",
+      idempotencyKey: "job-1",
       reserveYen: 40,
       step: async () => ({ spentYen: 20, value: "again" }),
     });

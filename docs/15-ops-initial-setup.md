@@ -280,13 +280,13 @@ curl -sS -u "$IMPACT_ACCOUNT_SID:$IMPACT_AUTH_TOKEN" \
 | モックでの企画・検品・Draft PR の試験 | 「実接続完了」と呼ぶこと |
 | 候補の公開情報調査（出典URLと確認日つき）。未確認は未確認のまま | 地域・日本語・報酬条件が分からないまま採用すること |
 
-提携待ちの間は、§1・§2・§4 と、必要なら Anthropic キーまで進めてよい。impact の Token は、発行できたらパスワードマネージャに置き、Worker へ入れるのは Campaigns の 200 を確認してからでよい。
+提携待ちの間は、§1・§2・§4 まで進めてよい。impact の Token は、発行できたらパスワードマネージャに置き、Worker へ入れるのは Campaigns の 200 を確認してからでよい。
 
 ---
 
 ## 4. 固定費 `fixedCosts`
 
-空配列のままだと有料生成は開始しない（`reserveBudget` が `missing_fixed`）。判定は配列の長さなので 1 件以上あれば通る。運用では実在する月額コストを書く。金額 0 のダミー行は使わない。
+空配列のままだと費用予約を伴うジョブは開始しない（`reserveBudget` が `missing_fixed`）。判定は配列の長さなので 1 件以上あれば通る。運用では実在する月額コストを書く。金額 0 のダミー行は使わない。
 
 編集先: [`data/ops-settings.json`](../data/ops-settings.json)。変更は PR で入れる（日常運用と同じ）。
 
@@ -302,6 +302,6 @@ curl -sS -u "$IMPACT_ACCOUNT_SID:$IMPACT_AUTH_TOKEN" \
 | `name` | 識別用の文字列。秘密は書かない |
 | `yenPerMonth` | 0 以上の整数（円） |
 
-月額上限は同ファイルの `monthlyCapYen`（初期値 5000）。固定費の合計が上限を食い潰すと生成枠が残らないので、Workers Paid・ドメイン月割り・AI 以外の実費だけを入れる。予備 500 円は `reserveBufferYen` 側であり、`fixedCosts` には書かない。
+月額上限は同ファイルの `monthlyCapYen`（初期値 5000）。固定費の合計が上限を食い潰すとジョブの予算枠が残らないので、Workers Paid・ドメイン月割りなどの実費だけを入れる。予備 500 円は `reserveBufferYen` 側であり、`fixedCosts` には書かない。
 
 確認: `fixedCosts` が 1 件以上ある PR をマージする。値を Issue やチャットに貼る必要はない。

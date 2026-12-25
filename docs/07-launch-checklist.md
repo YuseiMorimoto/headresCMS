@@ -119,7 +119,6 @@ npx wrangler deploy
 | `MICROCMS_SERVICE_DOMAIN` | CMS接続 |
 | `MICROCMS_API_KEY` | CMS接続 |
 | `GSC_SERVICE_ACCOUNT_JSON` | GSCレポート |
-| `ANTHROPIC_API_KEY` | 下書き生成 |
 
 ### Variables
 

@@ -10,7 +10,7 @@
 1. Cloudflare で D1 `toinoba-ops` と R2 `toinoba-ops` を作る
 2. GitHub Variables に `OPS_D1_ID` を入れる
 3. `wrangler secret put OPS_TRIGGER_SECRET` / `PREVIEW_TOKEN`（16文字以上の英数と `_` `-`）
-4. 既存固定費を `data/ops-settings.json` の `fixedCosts` に書く。空のままだと有料生成は開始しない。書き方は [`docs/15` §4](15-ops-initial-setup.md)
+4. 既存固定費を `data/ops-settings.json` の `fixedCosts` に書く。空のままだと費用予約を伴うジョブは開始しない。書き方は [`docs/15` §4](15-ops-initial-setup.md)
 5. 採用案件が決まるまで ASP 資格は入れなくてよい。モックで試験する
 
 ## 通常運用
@@ -47,7 +47,6 @@
 | `OPS_TRIGGER_SECRET` | ops Worker のジョブ起動 |
 | `PREVIEW_TOKEN` | `/preview/?v=` |
 | `OPS_D1_ID` | D1 データベース ID |
-| `ANTHROPIC_API_KEY` | 生成（既存） |
 | `IMPACT_ACCOUNT_SID` / `IMPACT_AUTH_TOKEN` | impact.com（未設定ならコネクターは未実装扱い） |
 | `GSC_SERVICE_ACCOUNT_JSON` | 検索実績（既存） |
 | `GITHUB_CONTENT_TOKEN` | 下書きコミット用。`contents:write` のみ。`workflows` 権限は付けない |

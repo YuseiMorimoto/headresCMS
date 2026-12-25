@@ -12,10 +12,10 @@
 - 公開リポジトリ: https://github.com/YuseiMorimoto/headresCMS
 - 静的サイト（Astro 6）を **Cloudflare Workers + Static Assets** で配信している。Cloudflare Pages は使わない。
 - 記事のアフィリエイトリンクは本文に実URLを書かない。必ず `https://toinoba.com/go/{案件slug}` を経由する。
-- 記事の公開は**人間の明示操作だけ**。自動化は下書き作成まで。公開ボタンに相当するのは **GitHub の Draft PR をレビューしてマージすること**。独自の運営画面・管理ダッシュボードはない。
+- 記事の公開は**人間の明示操作だけ**。このリポジトリは AI API を呼び出さず、記事はサイトの外で作成する。公開ボタンに相当するのは **GitHub の Draft PR をレビューしてマージすること**。独自の運営画面・管理ダッシュボードはない。
 - コンテンツの第一経路は Git リポジトリ内の Markdown（`content/posts/`）。microCMS は任意で後から接続できるが、自動化の必須条件ではない。
 - 自動化の頭脳は `src/ops/` と別 Worker `toinoba-ops`（`worker/ops/`）。案件・費用・ジョブを D1 に持ち、毎時 Cron で動かす。承認UIは GitHub。
-- 月額運用費の上限目標は **5,000円**（Workers Paid 約750円、AI、ドメイン月割り、予備費500円を含む想定）。無料枠や予算の自動増額はしない。
+- 月額運用費の上限目標は **5,000円**（Workers Paid 約750円、ドメイン月割り、予備費500円を含む想定）。無料枠や予算の自動増額はしない。
 - 対象読者は日本の個人事業主・小規模企業。主軸は SaaS。商品はまだ未選定でよい。
 
 重要な文書（リポジトリ内）:
@@ -35,7 +35,7 @@
 やってよいこと:
 
 - 画面のどこを押すか、何を作るか、何を入力するかを**1手順ずつ**案内する
-- 公式ダッシュボード（Cloudflare / GitHub / impact.com / Anthropic / Search Console）の操作を説明する
+- 公式ダッシュボード（Cloudflare / GitHub / impact.com / Search Console）の操作を説明する
 - 完了確認の方法を示し、運営者の報告を見て次へ進む
 - 不明な値は「未設定のまま」または `null` にし、推測で埋めない
 
@@ -119,7 +119,7 @@
    - `/jobs/sync` などに Authorization なしで POST して 401 になること
 7. 月額固定費を入れる
    - ファイル: `data/ops-settings.json` の `fixedCosts`
-   - 今は `[]`。空のままだと**有料の記事生成は開始されない**（仕様）
+   - 今は `[]`。空のままだと費用予約を伴うジョブは開始されない（仕様）
    - 例（金額は運営者の請求に合わせて変える。単位は円の整数）:
 
      ```json
@@ -129,17 +129,13 @@
      ]
      ```
 
-   - 変更は PR にしてマージする。チャットにカード番号などは不要。分からなければ「不明」と記録し、有料生成は止めたままにする
-8. AI 下書きを使う場合だけ
-   - GitHub Secret `ANTHROPIC_API_KEY` を設定
-   - Anthropic 側で利用上限を低くする（月の残り予算に収める）
-   - キーをチャットに貼らない
-9. 案件が決まるまで ASP 資格は入れなくてよい
+   - 変更は PR にしてマージする。チャットにカード番号などは不要。分からなければ「不明」と記録し、空のままにする
+8. 案件が決まるまで ASP 資格は入れなくてよい
    - 採用したら impact.com の紹介者 API（Account SID と Auth Token）を `wrangler secret put IMPACT_ACCOUNT_SID` / `IMPACT_AUTH_TOKEN`（`worker/ops`）
    - 接続できたかの判定: 認証成功、案件一覧または空でもエラーでない成果一覧、正式な https トラッキングリンクが1本取れること
    - 取れたら `docs/12-connection-matrix.md` の該当行を「確認済み」に更新する PR を出す
    - 記事識別用のクエリ名は impact 管理画面で見た名前だけ `data/links.json` の `subIdParam` に書く。見ていなければ `null` のまま
-10. Search Console は公開後
+9. Search Console は公開後
     - プロパティ追加とサイトマップ送信
     - 使うなら GitHub Secret `GSC_SERVICE_ACCOUNT_JSON`（サービスアカウントJSON）。チャットに貼らない
 
@@ -170,7 +166,7 @@
 2. 運営者に現状を聞く（Cloudflare にログインできるか、GitHub の Settings を触れるか、Workers Paid か Free か、月の固定費の内訳が分かるか）
 3. 答えに応じて、今日の最初の1手だけを出す（通常は「KV `LINKS` を作る」または「すでに KV があるなら ID を Variables に入れる」）
 
-Cloudflare が Free プランのままだと、ops の Workflows / 長い CPU が足りない可能性が高い。有料生成を始める前に Workers Paid（目安 $5/月 ≒ 750円）への変更可否を確認する。契約変更は運営者がダッシュボードで行う。
+Cloudflare が Free プランのままだと、ops の Workflows / 長い CPU が足りない可能性が高い。ops を本格運用する前に Workers Paid（目安 $5/月 ≒ 750円）への変更可否を確認する。契約変更は運営者がダッシュボードで行う。
 
 ## 6. 完了の定義（この会話のゴール）
 
@@ -180,7 +176,7 @@ Cloudflare が Free プランのままだと、ops の Workflows / 長い CPU �
 - [ ] `deploy-ops` が `OPS_D1_ID` ありでマイグレーションとデプロイに成功する
 - [ ] `/healthz` が 200、認証なしのジョブ API が 401
 - [ ] `OPS_TRIGGER_SECRET` と `PREVIEW_TOKEN` が Worker secret に入っている（値は見ない）
-- [ ] `fixedCosts` に実額が入っている、または「不明のため有料生成停止」と明示している
+- [ ] `fixedCosts` に実額が入っている、または「不明のため未入力」と明示している
 - [ ] 採用案件がある場合のみ、impact.com の認証・リンク・成果一覧を試し、docs/12 を更新した
 - [ ] `PUBLIC_INDEXABLE=true` は、実コンテンツ準備が終わるまで入れていない
 

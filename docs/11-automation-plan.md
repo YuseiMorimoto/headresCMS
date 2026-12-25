@@ -1,5 +1,7 @@
 # 11. 自動化運用 実装計画
 
+> **方針変更（2026-12-25）:** このリポジトリから AI API を呼び出す機能は廃止した。本文中の AI 生成・`draft.yml`・`generate-draft.ts`・`ANTHROPIC_API_KEY` に関する記述は当時の記録であり、実装しない。
+
 `docs/09-automation-requirements.md`（要件定義書 v1.0）を満たすための実装計画。
 既存機能との対応は `docs/10-automation-requirements-map.md`（A01）を参照。
 `docs/06-development-plan.md` の Phase 1〜5 は完了済みであり、本計画はその続き（段階0〜3）を扱う。

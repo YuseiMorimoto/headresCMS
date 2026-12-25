@@ -38,7 +38,7 @@ export default {
 
     if (request.method === "POST" && url.pathname.startsWith("/jobs/")) {
       const kind = url.pathname.slice("/jobs/".length);
-      if (!/^(sync|plan|analyze|generate|review|publish|improve|detect)$/.test(kind)) {
+      if (!/^(sync|plan|analyze|review|publish|improve|detect)$/.test(kind)) {
         return new Response("unknown job", { status: 404 });
       }
       if (!authorizeSecret(extractBearer(request.headers.get("authorization")), env.OPS_TRIGGER_SECRET)) {

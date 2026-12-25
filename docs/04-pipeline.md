@@ -11,7 +11,7 @@
 |---|---|---|---|
 | W1 | `deploy.yml` | push(main) / repository_dispatch | 本番デプロイ |
 | W2 | `gsc-report.yml` | 毎週月曜 06:00 JST | リライト候補レポート（Issue） |
-| W3 | `draft.yml` | 手動 / W2 から起動 | 下書き生成（PR or CMS下書き） |
+| W3 | （廃止） | — | AI下書き生成。課金を発生させないため削除した |
 | W4 | `linkcheck.yml` | 毎週土曜 03:00 JST | リンク切れレポート（Issue） |
 | W5 | `cannibalization.yml` | 毎月1日 | キーワード重複レポート（Issue） |
 | W6 | `export.yml` | 毎週日曜 04:00 JST / 手動 | 全記事のMarkdownエクスポート（コミット） |
@@ -70,28 +70,9 @@ Search Console API から直近28日のデータを取得し、以下を抽出�
 
 **API の割当を考慮して1日1回以上は叩かない。** 取得結果は `data/gsc/{YYYY-MM-DD}.json` としてコミットし、前週比較の元データにする。
 
-## W3: draft.yml
+## W3: 廃止（AI下書き生成）
 
-入力: 記事タイトル、targetKeywords、articleType、cluster、参考URL（任意）
-
-処理:
-1. 同一クラスタの既存記事一覧を取得（重複回避のコンテキストとして渡す）
-2. `articleType` に対応するテンプレート（`docs/05-content-templates.md`）をプロンプトに含める
-3. 本文を生成
-4. **`firsthand` は生成しない。** 空欄のまま出力し、PR本文に「一次情報の記入が必要」と明記する
-5. 出力先
-   - `CONTENT_SOURCE=local` の場合: ブランチを切って Markdown を追加し、Draft PR を作成
-   - `CONTENT_SOURCE=microcms` の場合: 下書きステータスで API 投稿し、Issue にリンクを残す
-
-PR テンプレートのチェック項目:
-
-```
-- [ ] firsthand（一次情報）を記入した
-- [ ] 事実・数値を一次ソースで確認した
-- [ ] offers の slug が KV に存在する
-- [ ] 同一クラスタの既存記事とカニバっていない
-- [ ] 薬機法・景表法に触れる表現がない
-```
+このリポジトリから AI API を呼び出さない方針にしたため、ワークフローと生成スクリプトを削除した。記事はサイトの外で作成する。
 
 ## W4: linkcheck.yml
 
@@ -163,8 +144,6 @@ Issue 作成時に GitHub の通知で足りる。Slack 連携は必要になっ
 - [ ] W1 が push で発火し、5分以内にデプロイが完了する
 - [ ] W1 が同時実行されない
 - [ ] W2 が Issue を作成し、4分類が含まれている
-- [ ] W3 が Draft PR を作り、`firsthand` が空であることが PR 本文に明示される
-- [ ] W3 が生成した記事が `astro check` を通る（スキーマ違反で落ちない）
 - [ ] W4 が KV の遷移先URLも検査対象に含む
 - [ ] W6 が全記事を Markdown として書き出す
 - [ ] W6 の出力で `CONTENT_SOURCE=local npm run build` が成功する
