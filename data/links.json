@@ -1,24 +1,24 @@
 [
   {
-    "slug": "offer-a",
-    "url": "https://example.com/track/offer-a",
+    "slug": "base",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+BWO53U+2QQG+68EPE",
     "asp": "a8",
     "subIdParam": null,
-    "label": "公式サイトを見る",
+    "label": "BASE公式サイトを見る",
     "active": true,
-    "fallbackPath": "/c/example-a/",
-    "note": "ダミー案件A",
-    "updatedAt": "2026-08-11T00:00:00Z"
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net BASE 自由ワード素材",
+    "updatedAt": "2026-12-26T00:00:00Z"
   },
   {
-    "slug": "offer-b",
-    "url": "https://example.com/track/offer-b",
-    "asp": "moshimo",
+    "slug": "colorme",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+C4ERYY+348+IZARM",
+    "asp": "a8",
     "subIdParam": null,
-    "label": "詳細を見る",
+    "label": "カラーミー公式サイトを見る",
     "active": true,
-    "fallbackPath": "/c/example-b/",
-    "note": "ダミー案件B",
-    "updatedAt": "2026-08-11T00:00:00Z"
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net カラーミーショップ 自由テキスト素材",
+    "updatedAt": "2026-12-26T00:00:00Z"
   }
 ]
