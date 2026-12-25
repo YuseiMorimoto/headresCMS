@@ -33,6 +33,7 @@ jobs:
           CONTENT_SOURCE: local
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           PUBLIC_IMAGE_BASE: ${{ vars.PUBLIC_IMAGE_BASE }}
+          PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}
 
       - name: Verify content
         run: npm run verify-content
@@ -45,3 +46,4 @@ jobs:
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           PUBLIC_IMAGE_BASE: ${{ vars.PUBLIC_IMAGE_BASE }}
+          PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE }}

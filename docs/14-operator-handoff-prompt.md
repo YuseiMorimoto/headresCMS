@@ -65,7 +65,7 @@
 
 ### トラックA — 公開サイトを Cloudflare に乗せる
 
-現状、コード上の公開スイッチ `PUBLIC_INDEXABLE` はオフ（全ページ noindex）。ドメイン `toinoba.com` は取得済み。
+公開スイッチ `PUBLIC_INDEXABLE` は 2026-12-26 に `true` へ切り替え済み（検索エンジンに公開中）。現在の値は GitHub Variables で確認する。ドメイン `toinoba.com` は取得済み。
 
 1. Cloudflare で KV を2つ作る
    - 名前例: `LINKS`（案件URL）、`SESSION`（Astro セッション。なければ LINKS と同じ ID を後で流用可）
@@ -82,7 +82,7 @@
    - バケット例: `toinoba-images`
    - カスタムドメイン `img.toinoba.com` を割り当てる（コードの既定値）
 4. `main` に push 済みなら Actions の `deploy` が通るか確認。通らなければログのエラー名だけ共有してもらう
-5. まだやってはいけないこと: `PUBLIC_INDEXABLE=true` は、クラスタ・実記事・実案件が揃う**最後**。今はオフのまま
+5. `PUBLIC_INDEXABLE` は設定済み。運営者の指示なしに変更しない
 
 トラックAの任意（後回し可）:
 
@@ -179,7 +179,7 @@ Cloudflare が Free プランのままだと、ops の Workflows / 長い CPU �
 - [ ] `OPS_TRIGGER_SECRET` と `PREVIEW_TOKEN` が Worker secret に入っている（値は見ない）
 - [ ] `fixedCosts` に実額が入っている、または「不明のため未入力」と明示している
 - [ ] 採用案件がある場合のみ、impact.com の認証・リンク・成果一覧を試し、docs/12 を更新した
-- [ ] `PUBLIC_INDEXABLE=true` は、実コンテンツ準備が終わるまで入れていない
+- [x] `PUBLIC_INDEXABLE=true` を設定し、検索エンジンに公開した（2026-12-26）
 
 ---
 
