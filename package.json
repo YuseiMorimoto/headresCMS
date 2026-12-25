@@ -37,6 +37,7 @@
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20260811.1",
     "@tailwindcss/vite": "^4.1.11",
+    "@types/node": "^22.20.8",
     "@types/turndown": "^5.0.6",
     "tsx": "^4.20.3",
     "typescript": "^5.9.2",
