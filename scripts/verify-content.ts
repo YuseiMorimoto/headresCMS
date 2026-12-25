@@ -26,6 +26,9 @@ const AFFILIATE_HOST_PATTERNS = [
   /rakuten\.co\.jp/i,
   /px\.a8\.net/i,
   /al\.linksynergy\.com/i,
+  // impact.com のトラッキングドメイン
+  /\.pxf\.io/i,
+  /\.sjv\.io/i,
 ];
 
 function collectMarkdownFiles(dir: string): string[] {
@@ -115,9 +118,10 @@ export function verifyBuiltHtml(): string[] {
       errors.push(`${rel}: PR表記が見つかりません`);
     }
 
-    const goLinkTags = html.match(/<a[^>]*href="\/go\/[^"]*"[^>]*>/g) ?? [];
+    const goLinkTags = html.match(/<a\b[^>]*href="[^"]*\/go\/[^"]*"[^>]*>/g) ?? [];
     for (const tag of goLinkTags) {
-      if (!tag.includes("sponsored") || !tag.includes("nofollow")) {
+      const relValues = /\brel="([^"]*)"/.exec(tag)?.[1]?.split(/\s+/) ?? [];
+      if (!["sponsored", "nofollow", "noopener"].every((v) => relValues.includes(v))) {
         errors.push(`${rel}: /go/ リンクに rel="sponsored nofollow noopener" がありません`);
         break;
       }

@@ -21,7 +21,10 @@
 - 案件リンクには `rel="sponsored nofollow noopener"` を付ける
 - 画像は Cloudflare R2 に置く。microCMS の画像フィールドを使わない
 - `firsthand` フィールドは必須。空を許容するスキーマ変更をしない
-- 記事を自動公開する処理を実装しない。公開は運営者の明示操作（GitHub 上の Draft PR マージ等）でのみ行う
+- `firsthand` は「公式情報を確認して試算した検証記録」。確認元（公式）・確認日・試算条件を書く。使用体験を装った記述や、確認していない内容を書かない
+- 記事の追加・更新だけの PR は、自動チェックを全て通過したら自動マージ・自動公開してよい（`publish-articles.yml`。条件は `docs/04` W7）。1つでも失敗したら公開せず Issue で通知する
+- サイト設定の変更、案件の追加・変更、記事の削除・統合・URL変更、`PUBLIC_INDEXABLE` の切替は自動公開の対象外。運営者の明示操作でのみ反映する
+- 自動公開の条件を緩める変更、公開履歴（`published/*` タグ）を消す変更を、運営者の指示なしに行わない
 - ASP のサブIDパラメータ名を推測で埋めない。不明な場合は `null` のままにして PR で報告する
 - サイト内の301リダイレクトは `_redirects`（Workers Static Assets の機能）で処理する。Worker コードで実装しない
 - `public/_redirects` を直接編集しない。マスタは `data/redirects.json`、生成は `scripts/build-redirects.ts`
@@ -63,7 +66,7 @@
 ## やらないこと
 
 - Google Analytics 4 の導入
-- 管理画面・ダッシュボードの実装（運営操作は GitHub の Draft PR と Issue に委ねる）
+- 管理画面・ダッシュボードの実装（運営操作は GitHub の PR と Issue に委ねる）
 - ユーザー登録・コメント機能
 - 多言語対応
 - `Product` / `Review` の構造化データ出力

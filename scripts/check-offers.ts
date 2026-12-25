@@ -17,7 +17,7 @@ export type OfferCheckResult = {
 
 const LINKS_PATH = join(process.cwd(), "data/links.json");
 
-async function checkUrl(url: string): Promise<{ ok: boolean; status: number; error?: string }> {
+export async function checkUrl(url: string): Promise<{ ok: boolean; status: number; error?: string }> {
   try {
     let res = await fetch(url, { method: "HEAD", redirect: "follow" });
     if (res.status === 405 || res.status === 403) {
@@ -82,4 +82,7 @@ async function main() {
   }
 }
 
-main();
+// publish-gate.ts が checkUrl を import するため、直接実行時のみ走らせる
+if (process.argv[1]?.endsWith("check-offers.ts")) {
+  main();
+}

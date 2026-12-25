@@ -173,6 +173,6 @@ CONTENT_SOURCE=local PUBLIC_SITE_URL=https://your-domain.com PUBLIC_IMAGE_BASE=h
 4. microCMS で記事を公開する → Webhook → 再デプロイ
 5. Search Console でインデックス状況を確認する
 
-> **記事の公開操作は必ず人間が行う。** 自動化はデプロイまでであり、CMS での公開ボタンは人間が押す。自動化運用（Git 経路）では公開トリガーは Draft PR のマージである。
+> Git 経路では、記事の追加・更新だけの PR は自動チェック通過後に自動公開される（`docs/04` W7）。`CONTENT_SOURCE=local` のときだけ有効。microCMS 経路では CMS の公開ボタンがトリガーになる。`PUBLIC_INDEXABLE` の切替は必ず人間が行う。
 
 自動化用 D1 / R2 / 秘密値 / impact.com の初期設定は公開チェックリストとは別トラック。手順は [`docs/15-ops-initial-setup.md`](15-ops-initial-setup.md)。

@@ -1,0 +1,267 @@
+name: publish-articles
+# 記事の追加・更新だけの PR を、全チェック通過後に自動マージ・公開する（docs/04 W7）。
+# 止め方: PR を Draft にする / held・needs-fix・rejected ラベル / Variables の AUTO_PUBLISH=false
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, unlabeled]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 検査し直す PR 番号
+        required: true
+        type: number
+
+concurrency:
+  group: publish-articles-${{ github.event.pull_request.number || inputs.pr }}
+  # マージ後・デプロイ起動前に打ち切られると公開が宙に浮くため、中断しない
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  # PR 側のスクリプトを実行せずに対象を判定する。ここを通った PR は記事と承認記録しか
+  # 変えていないため、以降のジョブで動くスクリプトは main と同一であることが保証される。
+  scope:
+    if: vars.AUTO_PUBLISH != 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      result: ${{ steps.judge.outputs.result }}
+      files: ${{ steps.judge.outputs.files }}
+      base: ${{ steps.judge.outputs.base }}
+      head: ${{ steps.judge.outputs.head }}
+    steps:
+      - name: Check PR state
+        id: state
+        run: |
+          # 公開リポジトリのため、フォークからの PR は決して自動公開しない
+          ok=$(gh api "repos/$GH_REPO/pulls/$PR" --jq '
+            .state == "open" and (.draft | not) and .base.ref == "main"
+            and .head.repo.full_name == .base.repo.full_name
+            and ([.labels[].name] | any(. == "held" or . == "needs-fix" or . == "rejected") | not)')
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.state.outputs.ok == 'true'
+        with:
+          ref: refs/pull/${{ env.PR }}/merge
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Judge scope
+        id: judge
+        if: steps.state.outputs.ok == 'true'
+        run: |
+          raw=$(git -c core.quotePath=true diff --raw --no-renames HEAD^1 HEAD)
+          articles=$(grep -E $'\tcontent/posts/' <<< "$raw" || true)
+          if [ -z "$articles" ]; then
+            echo "記事の変更がないため対象外"
+            exit 0
+          fi
+          # 通常ファイル（100644）の追加・更新だけを許可する。削除・改名・シンボリックリンクは対象外
+          allowed=$'^:(000000|100644) 100644 [0-9a-f]+ [0-9a-f]+ [AM]\t(content/posts/[a-z0-9-]+/[a-z0-9-]+\\.md|data/approvals/[a-z0-9-]+\\.json)$'
+          {
+            echo "base=$(git rev-parse HEAD^1)"
+            echo "head=$(git rev-parse HEAD^2)"
+          } >> "$GITHUB_OUTPUT"
+          if grep -vE "$allowed" <<< "$raw"; then
+            echo "result=out-of-scope" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(cut -f2 <<< "$articles" | tr '\n' ' ')
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "result=eligible" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: scope
+    if: needs.scope.outputs.result == 'eligible'
+    runs-on: ubuntu-latest
+    env:
+      CONTENT_SOURCE: local
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+      PUBLIC_IMAGE_BASE: ${{ vars.PUBLIC_IMAGE_BASE }}
+      FILES: ${{ needs.scope.outputs.files }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/pull/${{ env.PR }}/merge
+          fetch-depth: 2
+          persist-credentials: false
+
+      # scope の判定後に push されると、未判定の内容を検査・実行してしまう
+      - name: Ensure the judged commit is checked out
+        run: |
+          test "$(git rev-parse HEAD^1)" = "${{ needs.scope.outputs.base }}"
+          test "$(git rev-parse HEAD^2)" = "${{ needs.scope.outputs.head }}"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.12"
+          cache: npm
+
+      - run: npm ci
+
+      # 失敗理由を1回で全部知らせるため、途中で失敗しても残りの検査を続ける
+      - name: Article gate
+        id: gate
+        run: npm run publish-gate -- $FILES
+
+      - name: Astro check
+        id: astro
+        if: ${{ !cancelled() }}
+        run: npx astro check
+
+      - name: Build
+        id: build
+        if: ${{ !cancelled() }}
+        run: npm run build
+
+      - name: Verify content
+        id: verify
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run verify-content
+
+      - name: List built pages
+        id: pages
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          pages=""
+          for file in $FILES; do
+            path=${file#content/posts/}
+            pages+=" ./dist/client/c/${path%.md}/index.html"
+          done
+          ls $pages
+          echo "list=$pages" >> "$GITHUB_OUTPUT"
+
+      - name: Check links
+        id: links
+        if: ${{ !cancelled() && steps.pages.outcome == 'success' }}
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .lychee.toml --no-progress --accept '200..=299,401,403,429' --root-dir ${{ github.workspace }}/dist/client --remap 'https://toinoba.com file://${{ github.workspace }}/dist/client' ${{ steps.pages.outputs.list }}
+          fail: true
+
+      - name: Write report
+        if: always()
+        run: |
+          touch publish-gate-report.md
+          {
+            echo
+            echo "| 検査 | 結果 |"
+            echo "|---|---|"
+            echo "| 記事（検証記録・キーワード・案件・外部リンク） | ${{ steps.gate.outcome }} |"
+            echo "| astro check | ${{ steps.astro.outcome }} |"
+            echo "| build | ${{ steps.build.outcome }} |"
+            echo "| PR表記・リンクの rel・直リンク | ${{ steps.verify.outcome }} |"
+            echo "| リンク切れ | ${{ steps.links.outcome }} |"
+          } >> publish-gate-report.md
+          cat publish-gate-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publish-gate-report
+          path: publish-gate-report.md
+
+  publish:
+    needs: [scope, check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    outputs:
+      reason: ${{ steps.merge.outputs.reason }}
+    env:
+      BASE: ${{ needs.scope.outputs.base }}
+      HEAD: ${{ needs.scope.outputs.head }}
+      CONTENT_SOURCE: ${{ vars.CONTENT_SOURCE || 'local' }}
+    steps:
+      - name: Merge and deploy
+        id: merge
+        run: |
+          # 本番が microCMS を読んでいる間は、マージしても記事は公開されない
+          if [ "$CONTENT_SOURCE" != "local" ]; then
+            echo "reason=本番の記事取得元が ${CONTENT_SOURCE} のため、マージしても公開されません（GitHub Variables の CONTENT_SOURCE を確認してください）" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          pr=$(gh api "repos/$GH_REPO/pulls/$PR")
+          ready=$(jq -r --arg head "$HEAD" '
+            .state == "open" and (.draft | not) and .head.sha == $head
+            and ([.labels[].name] | any(. == "held" or . == "needs-fix" or . == "rejected") | not)' <<< "$pr")
+          if [ "$ready" != "true" ]; then
+            echo "検査中に PR が更新・保留されたため公開しない（更新時は次の実行が引き継ぐ）"
+            exit 0
+          fi
+
+          # 検査後に main が進むと、キーワード重複などの結果が古くなる。最新の main で検査し直す
+          if [ "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" != "$BASE" ]; then
+            gh workflow run publish-articles.yml -f pr="$PR"
+            exit 0
+          fi
+
+          gh pr merge "$PR" --squash --match-head-commit "$HEAD" --subject "publish: 記事の自動公開 (#$PR)"
+          sha=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .merge_commit_sha)
+
+          # GITHUB_TOKEN による push は deploy を起動しないため、明示的に起動する
+          gh api "repos/$GH_REPO/dispatches" -f event_type=content-published
+
+          # 公開履歴。rollback-article.yml が対象の特定に使う
+          tag="published/$(date -u +%Y%m%dT%H%M%SZ)-pr$PR"
+          gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$tag" -f sha="$sha"
+          gh pr comment "$PR" --body "自動公開しました（履歴: \`$tag\`）。戻すときは Actions の rollback-article を PR 番号 $PR で実行してください。"
+
+  notify:
+    needs: [scope, check, publish]
+    if: ${{ !cancelled() && (needs.scope.result == 'failure' || needs.scope.outputs.result == 'out-of-scope' || needs.check.result == 'failure' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        if: needs.check.result == 'failure'
+        continue-on-error: true
+        with:
+          name: publish-gate-report
+
+      - name: Open or update issue
+        env:
+          SCOPE: ${{ needs.scope.outputs.result }}
+          CHECK: ${{ needs.check.result }}
+          REASON: ${{ needs.publish.outputs.reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "PR #$PR の記事は公開されていません。"
+            echo
+            if [ "$SCOPE" = "out-of-scope" ]; then
+              echo "記事の追加・更新以外の変更（削除・改名・設定・案件など）が含まれるため、自動公開の対象外です。内容を確認して手動でマージするか、PR を分けてください。"
+            elif [ "$CHECK" = "failure" ]; then
+              echo "自動チェックに失敗しました。PR を直して push すると再検査します。"
+              echo
+              cat publish-gate-report.md 2>/dev/null || echo "レポートを取得できませんでした。実行ログを確認してください。"
+            else
+              echo "${REASON:-公開処理に失敗しました。マージ済みかどうかを PR で確認してください。}"
+            fi
+            echo
+            echo "[実行ログ]($RUN_URL)"
+          } > body.md
+          title="[publish-gate] PR #$PR を自動公開できませんでした"
+          existing=$(gh issue list --state open --limit 200 --json number,title | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi

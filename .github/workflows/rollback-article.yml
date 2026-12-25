@@ -1,0 +1,84 @@
+name: rollback-article
+# 自動公開した記事を公開前の状態へ戻す（docs/04 W8）。運営者が手動で実行する
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 戻す PR 番号（空欄なら直近の自動公開）
+        required: false
+        type: string
+
+concurrency:
+  group: rollback-article
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_INPUT: ${{ inputs.pr }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.12"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Find the publication
+        id: target
+        run: |
+          if [ -n "$PR_INPUT" ] && ! [[ "$PR_INPUT" =~ ^[0-9]+$ ]]; then
+            echo "::error::PR 番号は数字で入力してください"
+            exit 1
+          fi
+          name=""
+          while read -r tag; do
+            candidate=${tag#published/}
+            if [ -n "$PR_INPUT" ] && [[ "$candidate" != *"-pr$PR_INPUT" ]]; then continue; fi
+            # 取り消し済みの公開を二重に戻さない
+            if git rev-parse -q --verify "refs/tags/rolled-back/$candidate" > /dev/null; then continue; fi
+            name=$candidate
+            break
+          done < <(git tag --list 'published/*' --sort=-refname)
+          if [ -z "$name" ]; then
+            echo "::error::戻せる公開履歴がありません"
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Revert
+        env:
+          NAME: ${{ steps.target.outputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sha=$(git rev-parse "refs/tags/published/$NAME^{commit}")
+          added=$(git diff --name-only --no-renames --diff-filter=A "$sha^" "$sha" -- content/posts)
+          if ! git revert --no-commit "$sha"; then
+            echo "::error::同じ記事が後から更新されています。新しい公開から順に戻してください"
+            exit 1
+          fi
+          if [ -n "$added" ]; then
+            npx tsx scripts/add-rollback-redirects.ts $added
+            git add data/redirects.json
+          fi
+          # 壊れた状態を push するとデプロイが失敗し、問題の記事が公開されたまま残る
+          npx tsx scripts/validate-clusters.ts
+          npx tsx scripts/build-redirects.ts
+          git commit -m "rollback: $NAME の公開を取り消し"
+          git tag "rolled-back/$NAME"
+          git push --atomic origin HEAD:main "refs/tags/rolled-back/$NAME"
+          gh api "repos/$GH_REPO/dispatches" -f event_type=content-published
+          echo "$NAME を取り消しました。deploy の完了後に反映されます。" >> "$GITHUB_STEP_SUMMARY"
