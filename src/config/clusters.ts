@@ -8,25 +8,12 @@ export type Cluster = {
 
 export const CLUSTERS: Cluster[] = [
   {
-    id: "example-a",
-    name: "例A：ガジェット比較",
-    description: "ガジェット製品の比較・レビューをまとめたクラスタです。",
-    pillarSlug: "example-a-pillar",
+    id: "pricing",
+    name: "料金・手数料比較",
+    description:
+      "BASE・STORES・カラーミーショップ・Shopifyなど、ネットショップ構築サービスの料金と手数料を、月商別の負担額で比較します。",
+    pillarSlug: "netshop-pricing-comparison",
     order: 1,
-  },
-  {
-    id: "example-b",
-    name: "例B：健康・ウェルネス",
-    description: "健康関連サービスの比較と解説をまとめたクラスタです。",
-    pillarSlug: "example-b-pillar",
-    order: 2,
-  },
-  {
-    id: "example-c",
-    name: "例C：家計・金融",
-    description: "家計管理や金融サービスの比較をまとめたクラスタです。",
-    pillarSlug: "example-c-pillar",
-    order: 3,
   },
 ];
 

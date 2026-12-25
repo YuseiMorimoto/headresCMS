@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   export:
+    # Git を正本にしている間に microCMS の内容を書き戻すと、公開チェックを通らず main に入る
+    if: vars.CONTENT_SOURCE == 'microcms'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
