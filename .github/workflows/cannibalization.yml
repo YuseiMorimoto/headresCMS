@@ -1,8 +1,8 @@
 name: cannibalization
 on:
   schedule:
-    # 毎月1日 06:00 JST = 前月末 21:00 UTC
-    - cron: "0 21 L * *"
+    # 毎月1日 09:00 JST。GitHub の cron は月末指定（L）を受け付けないため、UTC でも1日になる時刻にする
+    - cron: "0 0 1 * *"
   workflow_dispatch:
 
 permissions:

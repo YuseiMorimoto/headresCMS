@@ -53,7 +53,7 @@ Phase 0（クラスタ・記事・案件）が未確定のままインデック�
 | `deploy-webhook-proxy.yml` | push(main, webhook-proxy 変更) / 手動 | microCMS Webhook プロキシ Worker デプロイ |
 | `linkcheck.yml` | 毎週土曜 03:00 JST | lychee + 案件URL疎通確認 → Issue |
 | `gsc-report.yml` | 毎週月曜 06:00 JST | GSCリライト候補レポート → Issue |
-| `cannibalization.yml` | 毎月1日 06:00 JST | キーワード重複検出 → Issue |
+| `cannibalization.yml` | 毎月1日 09:00 JST | キーワード重複検出 → Issue |
 | `deploy-ops.yml` | push(main, ops 変更) / 手動 | 運営ジョブ Worker（D1 / Cron）。運営画面はなし |
 | `backup-d1.yml` | 毎日 04:00 JST | D1 エクスポート成果物 |
 | `export.yml` | 毎週日曜 04:00 JST | CMS → Markdown エクスポート |

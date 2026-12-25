@@ -4,7 +4,6 @@ import { dueJobKinds } from "../../../src/ops/settings.ts";
 
 export interface OpsEnv {
   DB: D1Database;
-  OPS_BUCKET: R2Bucket;
   OPS_TRIGGER_SECRET: string;
   PREVIEW_TOKEN?: string;
   AUTOMATION_DISABLED?: string;

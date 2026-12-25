@@ -97,7 +97,7 @@
    - 名前は必ず `toinoba-ops`（`worker/ops/wrangler.jsonc` と CI がこの名前を見る）
    - ダッシュボード: Workers & Pages → D1
    - 作成後に表示される **database id** を控える（チャットには出してよい。秘密ではない）
-2. Cloudflare で **R2** バケットを作る
+2. （現在は不要。Worker が使っていないため飛ばす）Cloudflare で **R2** バケットを作る
    - 名前は必ず `toinoba-ops`（出典スナップショットとバックアップ用。画像用 `toinoba-images` とは別）
 3. GitHub Variables に `OPS_D1_ID` = その D1 の id
 4. 秘密値を **Worker の secret** に入れる（リポジトリに書かない）

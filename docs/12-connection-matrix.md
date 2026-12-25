@@ -17,6 +17,6 @@
 - [ ] 対象案件で Tracking Link 作成と成果一覧（空でも可）の正常応答
 - [ ] 記事識別IDのパラメータ名を管理画面で確認できた場合のみ `subIdParam` を設定
 - [ ] Search Console 読み取り権限（既存 `GSC_SERVICE_ACCOUNT_JSON` の流用）
-- [ ] Cloudflare D1 / R2（ops 用）と `OPS_D1_ID` / `OPS_TRIGGER_SECRET` / `PREVIEW_TOKEN`
+- [ ] Cloudflare D1（ops 用）と `OPS_D1_ID` / `OPS_TRIGGER_SECRET` / `PREVIEW_TOKEN`
 
 操作手順: [`docs/15-ops-initial-setup.md`](15-ops-initial-setup.md)

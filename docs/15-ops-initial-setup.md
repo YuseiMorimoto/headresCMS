@@ -15,7 +15,7 @@
 
 | 順 | 作業 | 節 |
 |---|---|---|
-| 1 | D1 `toinoba-ops` と R2 `toinoba-ops` を作り、マイグレーションを当てる | §1 |
+| 1 | D1 `toinoba-ops` を作り、マイグレーションを当てる | §1 |
 | 2 | GitHub Variables に `OPS_D1_ID` を入れる | §1.5 |
 | 3 | `OPS_TRIGGER_SECRET` と `PREVIEW_TOKEN` を Cloudflare secret に入れる | §2 |
 | 4 | `data/ops-settings.json` の `fixedCosts` に実固定費を書く | §4 |
@@ -25,7 +25,6 @@
 
 完了の目安:
 
-- [ ] R2 `toinoba-ops` がある（公開オフ、カスタムドメインなし）
 - [ ] D1 `toinoba-ops` があり、`programs` / `ran_keys` などのテーブルが見える
 - [ ] GitHub Variable `OPS_D1_ID` が入っている
 - [ ] Worker `toinoba-ops` の secret に `OPS_TRIGGER_SECRET` と `PREVIEW_TOKEN`
@@ -49,7 +48,9 @@
 
 staging を作る場合だけ、名前は `toinoba-ops-staging`（初期設定では不要）。
 
-### 1.2 R2 の必要設定
+### 1.2 R2 の必要設定（現在は不要）
+
+> ops 用 R2 は、現在の Worker が使っていないため設定から外した。バケット作成も R2 の権限も不要。出典の保存などで使うときに、バインディングと一緒に追加する。 以下は使うときの参考。
 
 必須は次だけ。
 
