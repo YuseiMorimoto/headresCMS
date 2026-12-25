@@ -2,15 +2,19 @@
   "name": "toinoba-ops",
   "compatibility_date": "2026-08-01",
   "main": "./src/index.ts",
-  "observability": { "enabled": true },
+  "observability": {
+    "enabled": true
+  },
   "triggers": {
-    "crons": ["0 * * * *"]
+    "crons": [
+      "0 * * * *"
+    ]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "toinoba-ops",
-      "database_id": "<OPS_D1_ID>"
+      "database_id": "3b3c3199-b6cb-434f-ac77-0ed0c835f9d7"
     }
   ],
   "r2_buckets": [
