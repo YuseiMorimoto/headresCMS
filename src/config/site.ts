@@ -11,8 +11,8 @@ export const POSTS_PER_PAGE = 20;
 export const IMPACT_SITE_VERIFICATION = "3412605a-25bd-4780-9514-8c384b3342cb";
 
 export const site = {
-  name: "問いの場",
-  catchphrase: "答えではなく、問いを。",
+  name: "ショップツール比較ノート",
+  catchphrase: "料金と手数料で選ぶ、ネットショップの道具選び",
   url,
   imageBase,
   author: {
