@@ -75,5 +75,27 @@
     "fallbackPath": "/c/pricing/",
     "note": "A8.net 弥生シリーズ",
     "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "ochanoko",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX5+LFNBU+3CZK+5YRHE",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "おちゃのこネット公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net おちゃのこネット",
+    "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "misoca",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX5+MMIJE+2ZJ4+6BEQA",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "Misoca公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net Misoca",
+    "updatedAt": "2026-12-26T00:00:00Z"
   }
 ]
