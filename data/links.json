@@ -20,5 +20,60 @@
     "fallbackPath": "/c/pricing/",
     "note": "A8.net カラーミーショップ 自由テキスト素材",
     "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "makeshop",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+EAEK7U+KK0+656YQ",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "makeshop公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net makeshop",
+    "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "jimdo",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+EDDQ8Q+OFG+TRVYQ",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "ジンドゥー公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net ジンドゥー",
+    "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "freee-kaikei",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+EGCW9M+3SPO+9FDXOI",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "freee会計公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net freee会計（Wiz経由）",
+    "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "moneyforward-kaikei",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+EI572Y+3SPO+8RK61U",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "マネーフォワード公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net マネーフォワード クラウド会計（Wiz経由）",
+    "updatedAt": "2026-12-26T00:00:00Z"
+  },
+  {
+    "slug": "yayoi",
+    "url": "https://px.a8.net/svt/ejp?a8mat=4BIZX4+EJC2AI+35XE+609HU",
+    "asp": "a8",
+    "subIdParam": null,
+    "label": "弥生シリーズ公式サイトを見る",
+    "active": true,
+    "fallbackPath": "/c/pricing/",
+    "note": "A8.net 弥生シリーズ",
+    "updatedAt": "2026-12-26T00:00:00Z"
   }
 ]
