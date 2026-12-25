@@ -7,7 +7,7 @@
 詳細な操作手順（D1 / R2 / 秘密値 / impact.com）: [`docs/15-ops-initial-setup.md`](15-ops-initial-setup.md)  
 コピー用全文: [`docs/15-ops-initial-setup.copy.txt`](15-ops-initial-setup.copy.txt)（GitHub の Copy raw file / Raw → 全選択）
 
-1. Cloudflare で D1 `toinoba-ops` と R2 `toinoba-ops` を作る
+1. Cloudflare で D1 `toinoba-ops` を作る（ops 用 R2 は現在不要）
 2. GitHub Variables に `OPS_D1_ID` を入れる
 3. `wrangler secret put OPS_TRIGGER_SECRET` / `PREVIEW_TOKEN`（16文字以上の英数と `_` `-`）
 4. 既存固定費を `data/ops-settings.json` の `fixedCosts` に書く。空のままだと費用予約を伴うジョブは開始しない。書き方は [`docs/15` §4](15-ops-initial-setup.md)

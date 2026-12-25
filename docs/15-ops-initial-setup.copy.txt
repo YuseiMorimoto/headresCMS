@@ -15,7 +15,7 @@ deploy-ops.yml は main への push または手動実行で動く。
 ========================================
 作業順
 ========================================
-1. D1 toinoba-ops と R2 toinoba-ops を作り、マイグレーションを当てる
+1. D1 toinoba-ops を作り、マイグレーションを当てる
 2. GitHub Variables に OPS_D1_ID を入れる（Secrets ではない）
 3. OPS_TRIGGER_SECRET と PREVIEW_TOKEN を Cloudflare secret に入れる
 4. data/ops-settings.json の fixedCosts に実固定費を書く
@@ -26,7 +26,6 @@ deploy-ops.yml は main への push または手動実行で動く。
 成果同期と運用可能化は提携後。
 
 完了チェック
-[ ] R2 toinoba-ops がある（公開オフ、カスタムドメインなし）
 [ ] D1 toinoba-ops があり、programs / ran_keys などのテーブルが見える
 [ ] GitHub Variable OPS_D1_ID が入っている
 [ ] Worker toinoba-ops の secret に OPS_TRIGGER_SECRET と PREVIEW_TOKEN
@@ -48,7 +47,8 @@ deploy-ops.yml は main への push または手動実行で動く。
 ops 用にカスタムドメインや公開アクセスは付けない。
 staging を作る場合だけ名前は toinoba-ops-staging（初期設定では不要）。
 
---- R2 ---
+--- R2（現在は不要） ---
+ops 用 R2 は、現在の Worker が使っていないため設定から外した。バケット作成も R2 の権限も不要。出典の保存などで使うときに、バインディングと一緒に追加する。以下は使うときの参考。
 必須:
 - バケット名: toinoba-ops
 - 公開アクセス: オフ（既定の私有のままでよい）

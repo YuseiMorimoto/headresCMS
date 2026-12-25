@@ -1,4 +1,5 @@
-exclude_path = ["/go/"]
-
-[requests]
+# /go/ は Worker が処理するため、遷移先は scripts/check-offers.ts で検査する
+exclude = ["/go/"]
+index_files = ["index.html"]
+fallback_extensions = ["html"]
 user_agent = "Mozilla/5.0 (compatible; affiliate-site-linkcheck/1.0)"

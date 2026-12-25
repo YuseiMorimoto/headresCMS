@@ -17,12 +17,6 @@
       "database_id": "3b3c3199-b6cb-434f-ac77-0ed0c835f9d7"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "OPS_BUCKET",
-      "bucket_name": "toinoba-ops"
-    }
-  ],
   "env": {
     "staging": {
       "name": "toinoba-ops-staging",
@@ -31,12 +25,6 @@
           "binding": "DB",
           "database_name": "toinoba-ops-staging",
           "database_id": "<OPS_D1_STAGING_ID>"
-        }
-      ],
-      "r2_buckets": [
-        {
-          "binding": "OPS_BUCKET",
-          "bucket_name": "toinoba-ops-staging"
         }
       ]
     }
