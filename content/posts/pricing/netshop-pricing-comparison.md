@@ -7,8 +7,14 @@ articleType: comparison
 isPillar: true
 targetKeywords: ["ネットショップ 料金 比較", "BASE STORES どっち", "ネットショップ 手数料"]
 publishedAt: 2026-12-25T15:45:00Z
-updatedAt: 2026-12-25T15:45:00Z
-offers: []
+updatedAt: 2026-12-25T16:25:00Z
+offers:
+  - slug: base
+    label: BASE公式サイトを見る
+    context: 月額0円で始めたい人向け
+  - slug: colorme
+    label: カラーミー公式サイトを見る
+    context: 月商100万円規模の人向け
 firsthand: |
   確認元: BASE公式「料金プラン・手数料」、STORES公式ヘルプ「フリープラン・スタンダード・プラスプランの概要」、カラーミーショップ公式「プラン・料金一覧」、Shopify公式の日本向け料金ページ
   確認日: 2026-12-26
