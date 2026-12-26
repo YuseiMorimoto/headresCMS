@@ -66,6 +66,12 @@ async function main() {
         add(file, ["id / cluster がファイルパスと一致しません"]);
       }
       if (posts.filter((p) => p.id === post.id).length > 1) add(file, ["id が他の記事と重複しています"]);
+      // 同一タイトル・同一テーマの重複公開を防ぐ（2026-12-26に同一タイトル2本が公開された再発防止）
+      const normalizeTitle = (t: string) => t.replace(/[\s　【】\[\]（）()｜|・:：!！?？]/g, "").toLowerCase();
+      const dupTitle = posts.find(
+        (p) => p.filePath !== post.filePath && normalizeTitle(p.title) === normalizeTitle(post.title),
+      );
+      if (dupTitle) add(file, [`タイトルが既存記事「${dupTitle.title}」と重複しています`]);
 
       add(file, checkVerificationRecord(post.firsthand, new Date()));
       add(file, checkBodySafety(content));
