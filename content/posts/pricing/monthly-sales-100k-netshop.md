@@ -1,4 +1,5 @@
 ---
+id: monthly-sales-100k-netshop
 title: 月商10万円ならどのネットショップ？料金・手数料の合計で比較
 description: 月商10万円・客単価5,000円でBASE・STORES・カラーミーショップ・Shopifyの月額と決済手数料の合計を公式料金から試算。客単価で順位が変わる理由と、月商が伸びたときの境目を整理します。
 cluster: pricing
