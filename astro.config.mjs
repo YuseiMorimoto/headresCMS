@@ -15,9 +15,6 @@ export default defineConfig({
     imageService: "passthrough",
   }),
   trailingSlash: "always",
-  redirects: {
-    "/c/pricing/base-vs-stores/": "/c/pricing/base-vs-stores-fees/",
-  },
   build: {
     format: "directory",
   },
