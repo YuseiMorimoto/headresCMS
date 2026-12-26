@@ -4,7 +4,7 @@ title: BASEとSTORESはどっちが安い？月商別に手数料を比較
 description: BASEとSTORESの月額・決済手数料を公式料金で確認し、平均単価5,000円・月商3万〜100万円で試算。月額0円同士の差と、有料プランへ切り替える境目を比べます。
 cluster: pricing
 articleType: comparison
-targetKeywords: ["BASE STORES どっち", "BASE STORES 手数料 比較", "BASE STORES 料金"]
+targetKeywords: ["BASE STORES 手数料 比較", "BASE STORES 料金 違い", "ネットショップ 月商 手数料 境目"]
 publishedAt: 2026-12-25T22:00:00Z
 updatedAt: 2026-12-25T22:00:00Z
 offers:
