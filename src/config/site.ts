@@ -12,6 +12,7 @@ export const IMPACT_SITE_VERIFICATION = "3412605a-25bd-4780-9514-8c384b3342cb";
 
 export const site = {
   name: "ショップツール比較ノート",
+  subtitle: "ネットショップ構築ツール比較",
   catchphrase: "料金と手数料で選ぶ、ネットショップの道具選び",
   url,
   imageBase,
