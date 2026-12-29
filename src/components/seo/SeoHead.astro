@@ -13,7 +13,11 @@ type Props = {
 };
 
 const { title, description, canonical, ogImage, noindex = false, jsonLd = [], versionId } = Astro.props;
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const fullTitle = title.includes(site.subtitle)
+  ? title
+  : title.includes(site.name)
+    ? `${title} | ${site.subtitle}`
+    : `${title} | ${site.name} | ${site.subtitle}`;
 const canonicalUrl = canonical ?? Astro.url.href;
 const image = ogImage ?? `${site.url}/og-default.png`;
 // 公開前は全ページを noindex にする。robots.txt だけでは
