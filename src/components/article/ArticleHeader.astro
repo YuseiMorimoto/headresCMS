@@ -1,17 +1,26 @@
 ---
 type Props = {
   title: string;
+  description?: string;
   publishedAt: Date;
   updatedAt: Date;
 };
 
-const { title, publishedAt, updatedAt } = Astro.props;
+const { title, description, publishedAt, updatedAt } = Astro.props;
 const date = publishedAt.toLocaleDateString("ja-JP");
 const updated = updatedAt.toLocaleDateString("ja-JP");
 ---
 
 <header class="mb-8">
-  <h1 class="mb-4 text-3xl font-bold leading-tight">{title}</h1>
+  <h1 class="mb-4 text-2xl font-bold leading-snug sm:text-3xl sm:leading-tight">{title}</h1>
+  {
+    description && (
+      <div class="mb-4 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3">
+        <p class="mb-1 text-xs font-bold text-blue-700">この記事で分かること</p>
+        <p class="text-sm leading-relaxed text-gray-800">{description}</p>
+      </div>
+    )
+  }
   <p class="text-sm text-gray-500">
     公開日: <time datetime={publishedAt.toISOString()}>{date}</time>
     {
