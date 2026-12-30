@@ -1,4 +1,11 @@
 import type { LinkRecord } from "./go-types.ts";
+import linksData from "../../data/links.json";
+
+// data/links.json is the source of truth. KV sync (sync-links) may not have
+// run, so fall back to the bundled registry instead of 404ing every offer.
+const bundledLinks = new Map<string, LinkRecord>(
+  (linksData as Array<LinkRecord & { slug: string }>).map((r) => [r.slug, r]),
+);
 import {
   SLUG_RE,
   articlePathFrom,
@@ -11,7 +18,13 @@ export async function handleGoRequest(request: Request, env: Env): Promise<Respo
   const slug = url.pathname.slice(4).replace(/\/$/, "");
   if (!SLUG_RE.test(slug)) return notFound(env, request);
 
-  const record = await env.LINKS.get<LinkRecord>(`link:${slug}`, "json");
+  let record: LinkRecord | null = null;
+  try {
+    record = await env.LINKS.get<LinkRecord>(`link:${slug}`, "json");
+  } catch {
+    record = null;
+  }
+  if (!record) record = bundledLinks.get(slug) ?? null;
   if (!record) return notFound(env, request);
 
   if (!record.active) {
@@ -26,7 +39,8 @@ export async function handleGoRequest(request: Request, env: Env): Promise<Respo
     dest.searchParams.set(record.subIdParam, toSubId(article));
   }
 
-  env.CLICKS.writeDataPoint({
+  try {
+    env.CLICKS.writeDataPoint({
     indexes: [slug],
     blobs: [
       slug,
@@ -36,7 +50,10 @@ export async function handleGoRequest(request: Request, env: Env): Promise<Respo
       deviceHint(request.headers.get("user-agent")),
     ],
     doubles: [1],
-  });
+    });
+  } catch {
+    // Click logging must never block the redirect.
+  }
 
   return new Response(null, {
     status: 302,
