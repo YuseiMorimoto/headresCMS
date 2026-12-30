@@ -98,8 +98,3 @@ makeshop公式は、BASEからのデータ移行は費用0円・データ移行�
 
 乗り換え先を決める前に、[ネットショップ構築サービス4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)で、BASE・STORES・カラーミーショップ・Shopifyの全体像も確認しておくと判断がぶれません。料金や移行条件は変わることがあるため、申し込み前に各社の公式ページで最新の内容を確認してください。
 
-## 関連記事
-
-- [4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)
-- [月商10万円ならどのネットショップ？料金・手数料の合計で比較](https://toinoba.com/c/pricing/monthly-sales-100k-netshop/)
-- [カラーミーショップとmakeshopの違い｜料金・手数料と向いている規模](https://toinoba.com/c/pricing/colorme-vs-makeshop/)
