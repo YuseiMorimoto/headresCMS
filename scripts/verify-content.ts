@@ -127,9 +127,13 @@ export function verifyBuiltHtml(): string[] {
       }
     }
 
-    for (const pattern of AFFILIATE_HOST_PATTERNS) {
-      if (pattern.test(html)) {
-        errors.push(`${rel}: ビルド済みHTMLにアフィリエイト直リンクの痕跡があります`);
+    // Direct affiliate links are allowed (no redirect layer); they must
+    // carry rel="sponsored nofollow noopener".
+    const affTags = html.match(/<a\b[^>]*href="https:\/\/(?:px\.a8\.net|[^"]*\.a8\.net)[^"]*"[^>]*>/g) ?? [];
+    for (const tag of affTags) {
+      const relValues = /\brel="([^"]*)"/.exec(tag)?.[1]?.split(/\s+/) ?? [];
+      if (!["sponsored", "nofollow", "noopener"].every((v) => relValues.includes(v))) {
+        errors.push(`${rel}: アフィリエイトリンクに rel="sponsored nofollow noopener" がありません`);
         break;
       }
     }
