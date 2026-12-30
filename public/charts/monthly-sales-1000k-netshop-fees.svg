@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="40" y="70" font-family="sans-serif" font-size="36" font-weight="bold" fill="#1f3a5f">月商100万円の月額＋手数料（客単価5,000円・全額カード）</text>
+  <text x="40" y="115" font-family="sans-serif" font-size="24" fill="#555555">2026年12月31日に公式料金で確認した条件で試算</text>
+<text x="40" y="178" font-family="sans-serif" font-size="28" fill="#222222">Shopify Basic（年払い）</text>
+<rect x="40" y="192" width="338" height="36" fill="#1f3a5f"/>
+<text x="390" y="220" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">39,150円</text>
+<text x="40" y="283" font-family="sans-serif" font-size="28" fill="#222222">STORES スタンダード（年契約）</text>
+<rect x="40" y="297" width="339" height="36" fill="#1f3a5f"/>
+<text x="391" y="325" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">39,300円</text>
+<text x="40" y="388" font-family="sans-serif" font-size="28" fill="#222222">カラーミー レギュラー</text>
+<rect x="40" y="402" width="345" height="36" fill="#1f3a5f"/>
+<text x="397" y="430" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">39,940円</text>
+<text x="40" y="493" font-family="sans-serif" font-size="28" fill="#222222">BASE グロース（年払い）</text>
+<rect x="40" y="507" width="394" height="36" fill="#1f3a5f"/>
+<text x="446" y="535" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">45,580円</text>
+<text x="40" y="598" font-family="sans-serif" font-size="28" fill="#222222">BASE スタンダード（月額0円）</text>
+<rect x="40" y="612" width="640" height="36" fill="#1f3a5f"/>
+<text x="692" y="640" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">74,000円</text>
+</svg>
