@@ -74,8 +74,3 @@ STORESスタンダードは、2027年2月1日以降の契約更新から年契�
 - 手数料率2.9%の上位プランが得になるのは月商約189万円からで、月商100万円ではまだ割高です。
 - STORESの値上げ後やカラーミーの料率条件で順位は少し動くため、契約前に公式ページで最新の条件を確認してください。
 
-## 関連記事
-
-- [4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)
-- [ネットショップ月商30万円、手数料はいくら消える？](https://toinoba.com/c/pricing/monthly-sales-300k-netshop-fees/)
-- [BASEグロースプラン、月商いくらから得？](https://toinoba.com/c/pricing/base-growth-plan-breakeven/)

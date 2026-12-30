@@ -96,8 +96,3 @@ BASEのPAY IDアプリ経由の注文は、プランによらず決済手数料3
 
 月商がさらに伸びた場合の境目や、他社のプランも含めた全体像は、[ネットショップ構築サービス4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)で確認できます。料金は改定されることがあるため、申し込み前に公式ページで最新の内容を確認してください。
 
-## 関連記事
-
-- [4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)
-- [月商10万円ならどのネットショップ？料金・手数料の合計で比較](https://toinoba.com/c/pricing/monthly-sales-100k-netshop/)
-- [BASEグロースプラン、月商いくらから得？](https://toinoba.com/c/pricing/base-growth-plan-breakeven/)

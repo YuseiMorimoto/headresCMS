@@ -95,8 +95,3 @@ PAY IDアプリ経由の注文は、プランによらず決済手数料3.6%＋4
 
 プランを決める前に、[ネットショップ構築サービス4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)で全体像も確認しておくと判断がぶれません。料金は改定されることがあるため、申し込み前に公式ページで最新の内容を確認してください。
 
-## 関連記事
-
-- [4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)
-- [ネットショップ乗り換え費用｜BASEから移るといくらで回収できる？](https://toinoba.com/c/pricing/netshop-migration-cost/)
-- [BASEのAppsは結局いくら？有料2件と無料80件の費用を試算](https://toinoba.com/c/pricing/base-apps-cost/)
