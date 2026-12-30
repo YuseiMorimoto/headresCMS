@@ -81,8 +81,3 @@ makeshopの固定費は月額13,750円と決済月額1,650円を合わせて月1
 
 自分の月商でどのサービスが一番安いかは、[ネットショップ構築サービス4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)でも確認できます。料金や条件は改定されることがあるため、申し込み前に公式ページで最新の内容を確認してください。
 
-## 関連記事
-
-- [4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)
-- [カラーミーショップとmakeshopの違い｜料金・手数料と向いている規模](https://toinoba.com/c/pricing/colorme-vs-makeshop/)
-- [BASEグロースプラン、月商いくらから得？](https://toinoba.com/c/pricing/base-growth-plan-breakeven/)
