@@ -20,7 +20,7 @@ export const site = {
     name: "編集部",
     url: `${url}/about/`,
   },
-  contactFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSf_example/viewform?embedded=true",
-  contactFormDirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSf_example/viewform",
+  contactFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeOGa8iAuATMaAGLLDKcVSWd--ZQvuMbajHXdQ_nLrqXDI3tw/viewform?embedded=true",
+  contactFormDirectUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeOGa8iAuATMaAGLLDKcVSWd--ZQvuMbajHXdQ_nLrqXDI3tw/viewform",
   prNotice: PR_NOTICE,
 } as const;
