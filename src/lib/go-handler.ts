@@ -15,7 +15,7 @@ import {
 
 export async function handleGoRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const slug = url.pathname.slice(4).replace(/\/$/, "");
+  const slug = url.pathname.replace(/\/$/, "").split("/").pop() ?? "";
   if (!SLUG_RE.test(slug)) return notFound(env, request);
 
   let record: LinkRecord | null = null;
