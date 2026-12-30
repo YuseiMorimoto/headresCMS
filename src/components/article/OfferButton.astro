@@ -14,15 +14,15 @@ const record = (linksData as Array<{ slug: string; url: string; active: boolean 
 ---
 
 {record && (
-  <div class="my-6">
+  <div class="my-8 text-center">
     {context && <p class="mb-2 text-sm text-gray-600">{context}</p>}
     <a
       href={record.url}
       rel="sponsored nofollow noopener"
       target="_blank"
-      class="inline-block rounded bg-blue-600 px-6 py-3 text-center font-semibold text-white no-underline hover:bg-blue-700"
+      class="inline-block w-full max-w-md rounded-lg bg-green-600 px-8 py-4 text-center text-lg font-bold text-white no-underline shadow-md transition hover:bg-green-700"
     >
-      {label}
+      {label} &rsaquo;
     </a>
   </div>
 )}
