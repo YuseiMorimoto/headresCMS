@@ -1,4 +1,6 @@
 ---
+import linksData from "../../../data/links.json";
+
 type Props = {
   slug: string;
   label: string;
@@ -6,16 +8,21 @@ type Props = {
 };
 
 const { slug, label, context } = Astro.props;
+const record = (linksData as Array<{ slug: string; url: string; active: boolean }>).find(
+  (r) => r.slug === slug && r.active,
+);
 ---
 
-<div class="my-6">
-  {context && <p class="mb-2 text-sm text-gray-600">{context}</p>}
-  <a
-    href={`/out/${slug}/`}
-    rel="sponsored nofollow noopener"
-    target="_blank"
-    class="inline-block rounded bg-blue-600 px-6 py-3 text-center font-semibold text-white no-underline hover:bg-blue-700"
-  >
-    {label}
-  </a>
-</div>
+{record && (
+  <div class="my-6">
+    {context && <p class="mb-2 text-sm text-gray-600">{context}</p>}
+    <a
+      href={record.url}
+      rel="sponsored nofollow noopener"
+      target="_blank"
+      class="inline-block rounded bg-blue-600 px-6 py-3 text-center font-semibold text-white no-underline hover:bg-blue-700"
+    >
+      {label}
+    </a>
+  </div>
+)}
