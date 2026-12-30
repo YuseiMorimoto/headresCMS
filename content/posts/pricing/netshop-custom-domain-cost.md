@@ -84,8 +84,3 @@ Shopifyで購入した場合、ドメインの更新料はプラン料金とは�
 
 独自ドメインの年額だけでなく、月額＋手数料の全体像も合わせて見たい場合は、[ネットショップ構築サービス4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)で確認できます。料金や仕様は改定されることがあるため、申し込み前に公式ページで最新の内容を確認してください。
 
-## 関連記事
-
-- [4社の料金・手数料を月商別に比べた記事](https://toinoba.com/c/pricing/netshop-pricing-comparison/)
-- [副業ネットショップは初期費用ゼロで始められる？3社の実質費用](https://toinoba.com/c/pricing/side-business-netshop-zero-cost/)
-- [BASEのAppsは結局いくら？有料2件と無料80件の費用を試算](https://toinoba.com/c/pricing/base-apps-cost/)
