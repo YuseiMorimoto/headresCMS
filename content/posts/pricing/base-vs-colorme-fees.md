@@ -1,6 +1,6 @@
 ---
 id: base-vs-colorme-fees
-title: BASEの手数料が重いとき、カラーミーに乗り換える境目
+title: ネットショップの手数料が重いとき、乗り換えで月いくら浮く？
 description: BASEの月額0円とカラーミーの月額5,940円、どちらが安いかは月商約15万円が境目です。月商別に合計を試算し、選び間違えやすい条件も整理しました。
 cluster: pricing
 articleType: comparison
