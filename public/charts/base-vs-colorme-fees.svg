@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <text x="40" y="70" font-family="sans-serif" font-size="36" font-weight="bold" fill="#1f3a5f">月商30万円の月額＋手数料（客単価5,000円・全額カード）</text>
+  <text x="40" y="115" font-family="sans-serif" font-size="24" fill="#555555">2026年12月31日に公式料金で確認した条件で試算、カラーミーは最低料率</text>
+<text x="40" y="150" font-family="sans-serif" font-size="28" fill="#222222">BASE スタンダード（月額0円）</text>
+<rect x="40" y="164" width="562" height="36" fill="#1f3a5f"/>
+<text x="614" y="192" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">22,200円</text>
+<text x="40" y="255" font-family="sans-serif" font-size="28" fill="#222222">カラーミー レギュラー</text>
+<rect x="40" y="269" width="408" height="36" fill="#1f3a5f"/>
+<text x="460" y="297" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">16,140円</text>
+<text x="40" y="360" font-family="sans-serif" font-size="28" fill="#222222">カラーミー ラージ</text>
+<rect x="40" y="374" width="520" height="36" fill="#1f3a5f"/>
+<text x="572" y="402" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">20,570円</text>
+<text x="40" y="465" font-family="sans-serif" font-size="28" fill="#222222">BASE グロース（年払い）</text>
+<rect x="40" y="479" width="640" height="36" fill="#1f3a5f"/>
+<text x="692" y="507" font-family="sans-serif" font-size="28" font-weight="bold" fill="#1f3a5f">25,280円</text>
+</svg>
