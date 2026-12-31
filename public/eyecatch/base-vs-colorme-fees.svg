@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1f3a5f"/>
+  <rect x="60" y="60" width="1080" height="510" rx="24" fill="#ffffff"/>
+  <text x="600" y="200" font-family="sans-serif" font-size="48" font-weight="bold" fill="#1f3a5f" text-anchor="middle">BASEとカラーミー</text>
+  <text x="600" y="280" font-family="sans-serif" font-size="48" font-weight="bold" fill="#1f3a5f" text-anchor="middle">手数料の境目はどこ？</text>
+  <text x="600" y="380" font-family="sans-serif" font-size="32" fill="#555555" text-anchor="middle">境目は月商約15万円、月商30万円では月6,060円差</text>
+  <text x="600" y="440" font-family="sans-serif" font-size="32" fill="#555555" text-anchor="middle">月額0円と月額5,940円を同じ条件で試算</text>
+  <text x="600" y="530" font-family="sans-serif" font-size="28" fill="#888888" text-anchor="middle">ショップツール比較ノート</text>
+</svg>
