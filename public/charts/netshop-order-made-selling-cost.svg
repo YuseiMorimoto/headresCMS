@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+<rect width="1000" height="360" fill="#ffffff"/>
+<text x="40" y="50" font-family="sans-serif" font-size="30" font-weight="bold" fill="#1f3a5f">月商30万円の月額＋決済手数料（イージーマイショップ）</text>
+<text x="40" y="122" font-family="sans-serif" font-size="26" fill="#333">無料版（月額0円）</text><rect x="40" y="135" width="720" height="44" rx="6" fill="#c0392b"/><text x="775" y="168" font-family="sans-serif" font-size="28" font-weight="bold" fill="#333">19,140円</text>
+<text x="40" y="232" font-family="sans-serif" font-size="26" fill="#333">スタンダード（月3,900円）</text><rect x="40" y="245" width="590" height="44" rx="6" fill="#1f7a4d"/><text x="645" y="278" font-family="sans-serif" font-size="28" font-weight="bold" fill="#333">15,681円</text>
+</svg>
