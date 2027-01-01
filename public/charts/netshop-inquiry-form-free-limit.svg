@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+<rect width="1100" height="420" fill="#ffffff"/>
+<text x="40" y="50" font-family="sans-serif" font-size="30" font-weight="bold" fill="#1f3a5f">問い合わせフォームの年間費用（formrun・税抜）</text>
+<text x="40" y="110" font-family="sans-serif" font-size="24" fill="#333">FREE（月30件まで）</text><rect x="330" y="82" width="4" height="38" rx="6" fill="#1f7a4d"/><text x="349" y="110" font-family="sans-serif" font-size="24" font-weight="bold" fill="#333">0円/年</text>
+<text x="40" y="180" font-family="sans-serif" font-size="24" fill="#333">BEGINNER年間契約</text><rect x="330" y="152" width="119" height="38" rx="6" fill="#1f7a4d"/><text x="464" y="180" font-family="sans-serif" font-size="24" font-weight="bold" fill="#333">35,760円/年</text>
+<text x="40" y="250" font-family="sans-serif" font-size="24" fill="#333">BEGINNER単月契約</text><rect x="330" y="222" width="155" height="38" rx="6" fill="#1f7a4d"/><text x="500" y="250" font-family="sans-serif" font-size="24" font-weight="bold" fill="#333">46,560円/年</text>
+<text x="40" y="320" font-family="sans-serif" font-size="24" fill="#333">STARTER年間契約</text><rect x="330" y="292" width="520" height="38" rx="6" fill="#1f7a4d"/><text x="865" y="320" font-family="sans-serif" font-size="24" font-weight="bold" fill="#333">155,760円/年</text>
+</svg>
