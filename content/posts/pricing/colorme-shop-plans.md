@@ -1,6 +1,6 @@
 ---
 id: colorme-shop-plans
-title: カラーミーショップの料金プラン比較｜無料・レギュラー・ラージの境目
+title: ネットショップが売れ始めたとき、有料プランに替える境目
 description: カラーミーショップのフリー・レギュラー・ラージ・プレミアムを公式料金で比較。月額とカード決済手数料の合計が逆転する月商の境目を客単価別に試算し、機能差で選ぶべき場面も整理します。
 cluster: pricing
 articleType: comparison
@@ -9,7 +9,7 @@ targetKeywords:
   - カラーミーショップ フリープラン レギュラー 違い
   - カラーミーショップ ラージ 必要 月商
 publishedAt: 2026-12-27T06:00:00Z
-updatedAt: 2026-12-27T06:00:00Z
+updatedAt: 2027-01-02T06:00:00.000Z
 offers:
   - slug: colorme
     label: カラーミーショップ公式サイトを見る
