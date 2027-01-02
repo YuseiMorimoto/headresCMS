@@ -1,6 +1,6 @@
 ---
 id: base-growth-plan-breakeven
-title: BASEグロースプラン、月商いくらから得？
+title: ネットショップの手数料が月1万円超えたら、有料プランが得？
 description: BASEグロースプランがスタンダードより安くなる月商を、客単価別に試算。PAY ID経由の割合で境目がどう動くか、他社へ移る場合との差も分かります。
 cluster: pricing
 articleType: guide
@@ -9,7 +9,7 @@ targetKeywords:
   - BASE グロース 損益分岐
   - BASE 手数料
 publishedAt: 2026-12-29T14:00:00Z
-updatedAt: 2026-12-29T14:00:00Z
+updatedAt: 2027-01-02T06:00:00.000Z
 offers:
   - slug: base
     label: BASE公式サイトを見る
