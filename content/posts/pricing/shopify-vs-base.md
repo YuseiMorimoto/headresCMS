@@ -1,5 +1,5 @@
 ---
-title: ShopifyとBASEの違いは？料金・手数料と向いている人を比較
+title: ネットショップを本気で伸ばすとき、無料と有料どっちが得？
 description: ShopifyとBASEの月額・決済手数料を公式料金で確認し、平均単価5,000円・月商3万〜100万円で試算。月商いくらで逆転するか、向いている人の違いを整理します。
 cluster: pricing
 articleType: comparison
@@ -8,7 +8,7 @@ targetKeywords:
   - Shopify BASE 比較
   - ネットショップ 料金 比較
 publishedAt: 2026-12-26T06:00:00Z
-updatedAt: 2026-12-26T06:00:00Z
+updatedAt: 2027-01-02T06:00:00.000Z
 offers:
   - slug: base
     label: BASE公式サイトを見る
