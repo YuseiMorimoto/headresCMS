@@ -1,12 +1,12 @@
 ---
 id: base-vs-stores
-title: STORES値上げ前に有料プランへ切り替えるべき？損益分岐で判断
+title: ネットショップの有料プランが値上げするとき、今入るべき？
 description: STORESスタンダードは2027年2月から月額4,950円に値上げ予定。値上げ前後で無料プランとの損益分岐がどう変わるか、月商別に試算して切り替え時期を判断します。
 cluster: pricing
 articleType: guide
 targetKeywords: ["STORES 値上げ", "STORES スタンダード 切り替え", "STORES 有料プラン 損益分岐"]
 publishedAt: 2026-12-26T02:25:00Z
-updatedAt: 2026-12-26T12:18:00Z
+updatedAt: 2027-01-02T06:00:00Z
 offers:
   - slug: base
     label: BASE公式サイトを見る
