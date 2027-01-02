@@ -1,6 +1,6 @@
 ---
 id: makeshop-premium-breakeven
-title: makeshopの月額、月商いくらで元が取れる？
+title: ネットショップに月1万5千円払うとき、元が取れる月商は？
 description: makeshopプレミアムの固定費月15,400円が、月額0円のBASEより安くなる月商を試算。カード手数料3.19%の条件と、向いている規模が分かります。
 cluster: pricing
 articleType: guide
@@ -9,7 +9,7 @@ targetKeywords:
   - makeshop 月額
   - makeshop 手数料
 publishedAt: 2026-12-30T14:00:00Z
-updatedAt: 2026-12-30T14:00:00Z
+updatedAt: 2027-01-02T06:00:00Z
 heroImage:
   url: https://toinoba.com/eyecatch/makeshop-premium-breakeven.svg
   width: 1200
