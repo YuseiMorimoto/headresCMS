@@ -1,6 +1,6 @@
 ---
 id: base-apps-cost
-title: BASEのAppsは結局いくら？有料2件と無料80件の費用を試算
+title: ネットショップの有料アプリ、結局月いくらかかる？
 description: BASE Apps全82件を公式一覧で数えると、有料はロゴ非表示と不正決済保証の2件だけ。月額0円・500円・1,480円の3パターンで、決済手数料と合わせた月間コストを月商別に試算します。
 cluster: pricing
 articleType: comparison
@@ -9,7 +9,7 @@ targetKeywords:
   - BASE ロゴ非表示 月額
   - BASE 不正決済保証 料金
 publishedAt: 2026-12-27T14:00:00Z
-updatedAt: 2026-12-27T14:00:00Z
+updatedAt: 2027-01-02T06:00:00.000Z
 offers:
   - slug: base
     label: BASE公式サイトを見る
