@@ -1,6 +1,6 @@
 ---
 id: shopify-basic-vs-grow
-title: Shopify BasicとGrowの違い｜月商いくらで切り替える？
+title: ネットショップが月商400万円を超えたとき、上のプランは得？
 description: ShopifyのBasicとGrowを公式料金で比較。月額差とカード手数料差0.15%から損益分岐は月商430万〜577万円。外部決済を使う場合やスタッフ数の違いも含めて切り替え時期を試算します。
 cluster: pricing
 articleType: comparison
@@ -9,7 +9,7 @@ targetKeywords:
   - Shopify Grow 必要 月商
   - Shopify プラン 切り替え
 publishedAt: 2026-12-27T22:00:00Z
-updatedAt: 2026-12-27T22:00:00Z
+updatedAt: 2027-01-02T06:00:00Z
 offers:
   - slug: base
     label: BASE公式サイトを見る
